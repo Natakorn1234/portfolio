@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent-blue: #3b82f6;
+  --color-accent-purple: #8b5cf6;
+  --color-dark-gray: var(--dark-gray);
+  --accent-glow: var(--glow-color);
+  
+  --font-sans: var(--font-inter), var(--font-ibm-plex-thai), system-ui, sans-serif;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #030303;
+  --dark-gray: #f5f5f5;
+  --glow-color: rgba(59, 130, 246, 0.1);
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(0, 0, 0, 0.05);
+  --text-dim: rgba(0, 0, 0, 0.4);
+}
+
+.dark {
+  --background: #030303;
+  --foreground: #ffffff;
+  --dark-gray: #0a0a0a;
+  --glow-color: rgba(59, 130, 246, 0.15);
+  --glass-bg: rgba(255, 255, 255, 0.02);
+  --glass-border: rgba(255, 255, 255, 0.05);
+  --text-dim: rgba(255, 255, 255, 0.3);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    @apply antialiased selection:bg-blue-500/30;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-x: hidden;
+    letter-spacing: -0.01em;
+    transition: background-color 0.5s ease, color 0.5s ease;
+  }
+  
+  h1, h2, h3, h4 {
+    letter-spacing: -0.03em;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background-color: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    @apply backdrop-blur-xl rounded-3xl transition-all duration-500;
+  }
+  
+  .glass-card:hover {
+    border-color: rgba(59, 130, 246, 0.2);
+  }
+  
+  .section-container {
+    @apply min-h-screen flex flex-col justify-center px-6 md:px-20 lg:px-40 py-32 relative overflow-hidden;
+  }
+  
+  .story-chapter-label {
+    @apply text-[10px] uppercase tracking-[0.4em] text-[var(--text-dim)] mb-6 font-semibold block;
+  }
+}
+
+/* Premium Grain Effect */
+.grain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.04;
+  background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+}
+
+.dark .grain {
+  opacity: 0.06;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--glass-border);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.3);
+}
+
+/* Parallax Background Gradient */
+.bg-glow {
+  background: radial-gradient(circle at center, var(--glow-color) 0%, transparent 70%);
+}
